@@ -133,7 +133,7 @@ require __DIR__ . "/includes/partials/header.php";
 
             <div class="auth-form-container">
                 <header class="auth-form__header">
-                    <h2 class="h1 auth-form__h1">Create Your Account</h2>
+                    <h1 class="h1 auth-form__h1">Create Your Account</h1>
                     <p class="text-meta auth-form__text-meta">Start tracking your income, budgets, and savings goals in seconds.</p>
                 </header>
 
