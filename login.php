@@ -139,7 +139,7 @@ require __DIR__ . "/includes/partials/header.php";
                 </header>
 
                 <form action="login.php" method="POST" class="form auth-form">
-                    <div class="form-field">
+                    <div class="form-field form-field--error">
                         <label for="email" class="form-label">Email Address</label>
                         <div class="input-control">
                             <span class="icon-wrap icon-wrap--primary-soft">
@@ -160,8 +160,19 @@ require __DIR__ . "/includes/partials/header.php";
                             </span>
                             <input type="email" id="email" name="email" class="input-control__input" autocomplete="email" placeholder="juandelacruz@gmail.com" required />
                         </div>
+                        <div class="error-wrap">
+                            <span class="error-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-exclamation-point preview-icon">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" x2="12" y1="8" y2="12" />
+                                    <line x1="12" x2="12.01" y1="16" y2="16" />
+                                </svg>
+                            </span>
+
+                            <small class="error-message">Email address is required</small>
+                        </div>
                     </div>
-                    <div class="form-field">
+                    <div class="form-field form-field--success">
                         <label for="password" class="form-label">Password</label>
                         <div class="input-control">
                             <span class="icon-wrap icon-wrap--primary-soft">
@@ -181,7 +192,18 @@ require __DIR__ . "/includes/partials/header.php";
                                     <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
                                 </svg>
                             </span>
-                            <input type="password" id="password" name="password" class="input-control__input" placeholder="Enter your password" required />
+                            <input type="password" id="password" name="password" class="input-control__input" minlength="8" placeholder="Enter your password" required />
+                        </div>
+                        <div class="error-wrap">
+                            <span class="error-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-exclamation-point preview-icon">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" x2="12" y1="8" y2="12" />
+                                    <line x1="12" x2="12.01" y1="16" y2="16" />
+                                </svg>
+                            </span>
+
+                            <small class="error-message">Email address is required</small>
                         </div>
                     </div>
                     <button type="submit" class="btn btn--primary btn--block">Sign In</button>

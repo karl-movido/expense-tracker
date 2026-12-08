@@ -14,6 +14,7 @@
 
   --success: #0d9488;
   --danger: #e11d48;
+  --danger-soft: #ffe4e6;
   --danger-dark: #be123c;
   --warning: #d97706;
   --warning-soft: #fef3c7;
@@ -276,6 +277,26 @@ body {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
+
+    &.form-field--error {
+        .input-control {
+            box-shadow: 0 0 0 2px rgb(225, 29, 72, 70%);
+        }
+
+        .icon-wrap {
+            background: var(--danger-soft);
+        }
+
+        .icon-wrap svg {
+            stroke: var(--danger);
+        }
+    }
+
+    &.form-field--success {
+        .input-control {
+            box-shadow: 0 0 0 2px rgb(13, 148, 136, 70%);
+        }
+    }
 }
 
 .form-label {
