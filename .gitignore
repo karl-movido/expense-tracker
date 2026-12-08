@@ -1,0 +1,8 @@
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+register.html

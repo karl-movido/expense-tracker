@@ -1,0 +1,79 @@
+:root {
+  /* Colors */
+  --bg: #eff5f3;
+  --surface: #ffffff;
+  --surface-soft: #f2f7f5;
+
+  --primary: #0b6e5f;
+  --primary-soft: #d1fae5;
+  --primary-dark: #065f46;
+
+  --text: #0f172a;
+  --text-soft: #475569;
+  --text-inverse: #ffffff;
+
+  --success: #0d9488;
+  --danger: #e11d48;
+  --danger-dark: #be123c;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+  --info: #0284c7;
+  --info-soft: #e0f2fe;
+
+  /* Fonts */
+  --font-body: "DM Sans", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+
+  /* Font sizes */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --text-3xl: 34px;
+
+  /* Line heights */
+  --line-xs: 16px;
+  --line-sm: 18px;
+  --line-md: 21px;
+  --line-lg: 22px;
+  --line-xl: 26px;
+  --line-2xl: 34px;
+  --line-3xl: 40px;
+
+  /* Font weights */
+  --regular: 400;
+  --medium: 500;
+  --semibold: 600;
+  --bold: 700;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 56px;
+
+  /* Corners */
+  --radius-sm: 16px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container: 1280px;
+  --page-padding: 32px;
+  --page-padding-mobile: 16px;
+  --card-padding: 24px;
+  --card-padding-small: 16px;
+  --control-height: 44px;
+
+  /* Shadows */
+  --shadow: 0 4px 16px rgb(11 110 95 / 5%);
+  --shadow-strong: 0 10px 24px rgb(11 110 95 / 24%);
+}
