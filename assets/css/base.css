@@ -77,3 +77,47 @@
   --shadow: 0 4px 16px rgb(11 110 95 / 5%);
   --shadow-strong: 0 10px 24px rgb(11 110 95 / 24%);
 }
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+button {
+    border: none;
+    background: none;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+input, button, select, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 1px solid var(--primary);
+    outline-offset: 3px;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    color: var(--text);
+    background: var(--bg);
+    line-height: var(--line-lg);
+}
