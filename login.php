@@ -217,4 +217,4 @@ require __DIR__ . "/includes/partials/header.php";
     </div>
 </main>
 
-<?php require __DIR__ . '/includes/partials/footer.php'; ?>
+<?php require __DIR__ . "/includes/partials/footer.php"; ?>
