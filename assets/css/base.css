@@ -124,6 +124,10 @@ body {
     line-height: var(--line-lg);
 }
 
+[hidden] {
+    display: none !important;
+}
+
 .btn {
     font-size: var(--text-md);
     font-weight: var(--semibold);
@@ -277,26 +281,6 @@ body {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-
-    &.form-field--error {
-        .input-control {
-            box-shadow: 0 0 0 2px rgb(225, 29, 72, 70%);
-        }
-
-        .icon-wrap {
-            background: var(--danger-soft);
-        }
-
-        .icon-wrap svg {
-            stroke: var(--danger);
-        }
-    }
-
-    &.form-field--success {
-        .input-control {
-            box-shadow: 0 0 0 2px rgb(13, 148, 136, 70%);
-        }
-    }
 }
 
 .form-label {
@@ -344,4 +328,46 @@ body {
     color: var(--primary-dark);
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+.alert {
+    padding: var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-1);
+}
+
+.alert svg {
+    width: 18px;
+    height: 18px;
+}
+
+.alert--error {
+    color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.alert--error svg {
+    stroke: var(--danger);
+}
+
+.alert--info {
+    color: var(--info);
+    background: var(--info-soft);
+}
+
+.alert--info svg {
+    stroke: var(--info);
+}
+
+.alert--success {
+    color: var(--info);
+    background: var(--info-soft);
+}
+
+.alert--success svg {
+    stroke: var(--info);
 }

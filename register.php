@@ -1,9 +1,56 @@
 <?php
 require_once __DIR__ . "/includes/init.php";
-$pageTitle = "LedgerFlow | Register";
+$pageTitle = "Kaching | Register";
+
+$errors = [];
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $errors = validateRegistration($_POST);
+
+    if (empty($errors)) {
+        $fullName = trim($_POST["full_name"] ?? "");
+        $email = trim($_POST["email"] ?? "");
+        $password = $_POST["password"] ?? "";
+
+        $stmt = $pdo->prepare("SELECT 1 FROM users WHERE email = ? LIMIT 1");
+        $stmt->execute([$email]);
+
+        if ($stmt->fetch()) {
+            $errors["email"] = "Email address is already registered";
+        }
+
+        if (empty($errors)) {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+            $pdo->beginTransaction();
+
+            try {
+                $insert = $pdo->prepare("INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)");
+                $insert->execute([$fullName, $email, $hashedPassword]);
+
+                session_regenerate_id(true);
+
+                $newUserId = (int) $pdo->lastInsertId();
+
+                $insertWallet = $pdo->prepare("INSERT INTO wallets (user_id, name, type, initial_balance) VALUES (?, ?, ?, ?)");
+
+                $insertWallet->execute([$newUserId, "Cash", "cash", 0.0]);
+
+                $pdo->commit();
+
+                setFlash("success", "Account created! Please sign in.");
+                redirect("login.php");
+            } catch (PDOException $e) {
+                $pdo->rollBack();
+                $errors["general"] = "Something went wrong when creating your account. Please try again.";
+            }
+        }
+    }
+}
 
 require __DIR__ . "/includes/partials/header.php";
 ?>
+
 <main class="auth-page">
     <div class="auth-card">
         <section class="auth-brand">
@@ -137,8 +184,14 @@ require __DIR__ . "/includes/partials/header.php";
                     <p class="text-meta auth-form__text-meta">Start tracking your income, budgets, and savings goals in seconds.</p>
                 </header>
 
-                <form action="register.php" method="POST" class="form auth-form">
-                    <div class="form-field">
+                <?php if (!empty($errors["general"])): ?>
+                    <div class="alert alert--error" role="alert">
+                        <?= htmlspecialchars($errors["general"]) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form action="register.php" method="POST" class="form auth-form" novalidate>
+                    <div class="form-field <?= isset($errors["full_name"]) ? "form-field--error" : "" ?>">
                         <label for="full-name" class="form-label">Full Name</label>
                         <div class="input-control">
                             <span class="icon-wrap icon-wrap--primary-soft">

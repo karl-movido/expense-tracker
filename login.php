@@ -1,6 +1,35 @@
 <?php
 require_once __DIR__ . "/includes/init.php";
-$pageTitle = "LedgerFlow | Register";
+$pageTitle = "Kaching | Login";
+
+$errors = [];
+$email = "";
+$flash = getFlash();
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $errors = validateLogin($_POST);
+    $email = trim($_POST["email"] ?? "");
+
+    if (empty($errors)) {
+        $password = $_POST["password"] ?? "";
+
+        $stmt = $pdo->prepare("SELECT id, full_name, email, password_hash FROM users WHERE email = ? LIMIT 1");
+        $stmt->execute([$email]);
+        $user = $stmt->fetch();
+
+        if ($user && password_verify($password, $user["password_hash"])) {
+            session_regenerate_id(true);
+
+            $_SESSION["user_id"] = $user["id"];
+            $_SESSION["full_name"] = $user["full_name"];
+            $_SESSION["email"] = $user["email"];
+
+            redirect("dashboard.php");
+        } else {
+            $errors["general"] = "Invalid email or password";
+        }
+    }
+}
 
 require __DIR__ . "/includes/partials/header.php";
 ?>
@@ -138,8 +167,21 @@ require __DIR__ . "/includes/partials/header.php";
                     <p class="text-meta auth-form__text-meta">Sign in to manage your accounts and expenses.</p>
                 </header>
 
-                <form action="login.php" method="POST" class="form auth-form">
-                    <div class="form-field form-field--error">
+                <?php if (!empty($flash)): ?>
+                    <div class="alert alert--<?= htmlspecialchars($flash["type"] ?? "info") ?>" role="alert">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <?= htmlspecialchars($flash["message"] ?? "") ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (!empty($errors["general"])): ?>
+                    <div class="alert alert--error" role="alert">
+                        <?= htmlspecialchars($errors["general"]) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form action="login.php" method="POST" class="form auth-form" novalidate>
+                    <div class="form-field">
                         <label for="email" class="form-label">Email Address</label>
                         <div class="input-control">
                             <span class="icon-wrap icon-wrap--primary-soft">
@@ -158,21 +200,12 @@ require __DIR__ . "/includes/partials/header.php";
                                     <rect x="2" y="4" width="20" height="16" rx="2" />
                                 </svg>
                             </span>
-                            <input type="email" id="email" name="email" class="input-control__input" autocomplete="email" placeholder="juandelacruz@gmail.com" required />
-                        </div>
-                        <div class="error-wrap">
-                            <span class="error-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-exclamation-point preview-icon">
-                                    <circle cx="12" cy="12" r="10" />
-                                    <line x1="12" x2="12" y1="8" y2="12" />
-                                    <line x1="12" x2="12.01" y1="16" y2="16" />
-                                </svg>
-                            </span>
-
-                            <small class="error-message">Email address is required</small>
+                            <input type="email" id="email" name="email" class="input-control__input" autocomplete="email" placeholder="juandelacruz@gmail.com" value="<?= e(
+                                $email,
+                            ) ?>" required />
                         </div>
                     </div>
-                    <div class="form-field form-field--success">
+                    <div class="form-field">
                         <label for="password" class="form-label">Password</label>
                         <div class="input-control">
                             <span class="icon-wrap icon-wrap--primary-soft">
@@ -194,23 +227,12 @@ require __DIR__ . "/includes/partials/header.php";
                             </span>
                             <input type="password" id="password" name="password" class="input-control__input" minlength="8" placeholder="Enter your password" required />
                         </div>
-                        <div class="error-wrap">
-                            <span class="error-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-exclamation-point preview-icon">
-                                    <circle cx="12" cy="12" r="10" />
-                                    <line x1="12" x2="12" y1="8" y2="12" />
-                                    <line x1="12" x2="12.01" y1="16" y2="16" />
-                                </svg>
-                            </span>
-
-                            <small class="error-message">Email address is required</small>
-                        </div>
                     </div>
                     <button type="submit" class="btn btn--primary btn--block">Sign In</button>
                 </form>
 
                 <footer class="auth-form__footer">
-                    <p class="text-meta footer__text">Don't have an account? <a href="login.php" class="link auth-link">Sign Up</a></p>
+                    <p class="text-meta footer__text">Don't have an account? <a href="register.php" class="link auth-link">Sign Up</a></p>
                 </footer>
             </div>
         </section>
