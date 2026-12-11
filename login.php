@@ -176,6 +176,8 @@ require __DIR__ . "/includes/partials/header.php";
 
                 <?php if (!empty($errors["general"])): ?>
                     <div class="alert alert--error" role="alert">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <?= htmlspecialchars($flash["message"] ?? "") ?>
                         <?= htmlspecialchars($errors["general"]) ?>
                     </div>
                 <?php endif; ?>
@@ -204,6 +206,10 @@ require __DIR__ . "/includes/partials/header.php";
                                 $email,
                             ) ?>" required />
                         </div>
+                        <div class="error-wrap" <?= isset($errors["email"]) ? "" : "hidden" ?>>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span class="error-message"><?= e($errors["email"] ?? "") ?></span>
+                        </div>
                     </div>
                     <div class="form-field">
                         <label for="password" class="form-label">Password</label>
@@ -226,6 +232,10 @@ require __DIR__ . "/includes/partials/header.php";
                                 </svg>
                             </span>
                             <input type="password" id="password" name="password" class="input-control__input" minlength="8" placeholder="Enter your password" required />
+                        </div>
+                        <div class="error-wrap" <?= isset($errors["password"]) ? "" : "hidden" ?>>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span class="error-message"><?= e($errors["password"] ?? "") ?></span>
                         </div>
                     </div>
                     <button type="submit" class="btn btn--primary btn--block">Sign In</button>

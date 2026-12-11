@@ -212,6 +212,10 @@ require __DIR__ . "/includes/partials/header.php";
                             </span>
                             <input type="text" id="full-name" name="full_name" class="input-control__input" autocomplete="name" placeholder="Juan Dela Cruz" required />
                         </div>
+                        <div class="error-wrap" <?= isset($errors["full_name"]) ? "" : "hidden" ?>>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span class="error-message"><?= e($errors["full_name"] ?? "") ?></span>
+                        </div>
                     </div>
                     <div class="form-field">
                         <label for="email" class="form-label">Email Address</label>
@@ -233,6 +237,10 @@ require __DIR__ . "/includes/partials/header.php";
                                 </svg>
                             </span>
                             <input type="email" id="email" name="email" class="input-control__input" autocomplete="email" placeholder="juandelacruz@gmail.com" required />
+                        </div>
+                        <div class="error-wrap" <?= isset($errors["email"]) ? "" : "hidden" ?>>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span class="error-message"><?= e($errors["email"] ?? "") ?></span>
                         </div>
                     </div>
                     <div class="form-field">
@@ -256,6 +264,10 @@ require __DIR__ . "/includes/partials/header.php";
                                 </svg>
                             </span>
                             <input type="password" id="password" name="password" class="input-control__input" placeholder="Enter your password" required />
+                        </div>
+                        <div class="error-wrap" <?= isset($errors["password"]) ? "" : "hidden" ?>>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C3C6D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span class="error-message"><?= e($errors["password"] ?? "") ?></span>
                         </div>
                     </div>
                     <button type="submit" class="btn btn--primary btn--block">Create Account</button>
